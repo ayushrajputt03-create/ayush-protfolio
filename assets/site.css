@@ -527,8 +527,17 @@ html:not(.js) video { background: var(--g-ink); } html:not(.js) video[data-poste
   background: var(--g-ink);
   display: block;
   object-fit: cover;
+  object-position: center top;
 }
-.piece-wide .wall-card-art { aspect-ratio: 16 / 9; }
+.piece-wide .wall-card-art { aspect-ratio: 16 / 9; object-position: left top; }
+/* Ensure real School99 logo inside rounded tiles fills crisply */
+.tool-logo img[src*="school99-logo"], .tile img[src*="school99-logo"] {
+  border-radius: 20px;
+  object-fit: cover;
+}
+.panel-film img { object-fit: cover; object-position: left top; }
+#school99-erp-panel .panel-film { background: #EEF2FF; }
+#school99-erp-panel .panel-film img { object-fit: contain; object-position: center center; }
 
 /* MOBILE & TABLET HERO — Clean vertical stack, ZERO overlap, ZERO horizontal overflow */
 @media (max-width: 899px) {
