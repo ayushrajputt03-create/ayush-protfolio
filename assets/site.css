@@ -530,10 +530,22 @@ html:not(.js) video { background: var(--g-ink); } html:not(.js) video[data-poste
   object-position: center top;
 }
 .piece-wide .wall-card-art { aspect-ratio: 16 / 9; object-position: left top; }
-/* Ensure real School99 logo inside rounded tiles fills crisply */
-.tool-logo img[src*="school99-logo"], .tile img[src*="school99-logo"] {
-  border-radius: 20px;
+/* Ensure real School99 & NXT Eleveta Media logos fill their rounded tiles edge-to-edge with zero white gap */
+.tile-full img[src*="school99-logo"],
+.tile-full img[src*="nxt-logo"] {
   object-fit: cover;
+}
+.tool-logo:has(img[src*="school99-logo"]),
+.tool-logo:has(img[src*="nxt-logo"]) {
+  overflow: hidden;
+  padding: 0;
+}
+.tool-logo img[src*="school99-logo"],
+.tool-logo img[src*="nxt-logo"] {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
 }
 /* Clean contact confirmation back-face with direct Email + WhatsApp handoff buttons */
 .plate.turned .said {
