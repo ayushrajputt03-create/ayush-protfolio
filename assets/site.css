@@ -530,6 +530,20 @@ html:not(.js) video { background: var(--g-ink); } html:not(.js) video[data-poste
   object-position: center top;
 }
 .piece-wide .wall-card-art { aspect-ratio: 16 / 9; object-position: left top; }
+/* Fix .stop-mini .tile-full specificity so full-bleed SVG icons fill 100% of their rounded tiles edge-to-edge */
+.stop-mini .tile-full img {
+  position: absolute !important;
+  inset: 3px !important;
+  width: calc(100% - 6px) !important;
+  height: calc(100% - 6px) !important;
+  border-radius: 21px !important;
+  object-fit: cover !important;
+}
+@media (max-width: 899px) {
+  .stop-mini .tile-full img {
+    border-radius: 15px !important;
+  }
+}
 /* Single crisp centered DU crest tile (matches NXT & School99 ribbon stops, zero overlapping badge) */
 #du-stop .tiles {
   width: 112px;

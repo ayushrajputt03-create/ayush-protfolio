@@ -1,1 +1,30 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#7C4DFF"/><polygon points="20,16 44,16 54,28 32,50 10,28" fill="#FFF"/><polygon points="20,16 44,16 38,28 26,28" fill="#B9A5FF"/></svg>
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8B5FFF"/>
+      <stop offset="55%" stop-color="#6F3DF5"/>
+      <stop offset="100%" stop-color="#4A1FC9"/>
+    </linearGradient>
+    <radialGradient id="shine" cx="30%" cy="22%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="128" height="128" fill="url(#bg)"/>
+  <rect width="128" height="128" fill="url(#shine)"/>
+  <!-- Subtle shadow under gem -->
+  <ellipse cx="64" cy="108" rx="28" ry="6" fill="#2A0F7D" fill-opacity="0.38"/>
+  <!-- Multi-faceted luxury diamond -->
+  <polygon points="36,34 92,34 110,56 64,102 18,56" fill="#FFFFFF"/>
+  <!-- Top crown facets -->
+  <polygon points="36,34 64,34 50,56 18,56" fill="#EAE2FF"/>
+  <polygon points="64,34 92,34 110,56 78,56" fill="#D4C5FF"/>
+  <polygon points="64,34 78,56 50,56" fill="#FFFFFF"/>
+  <!-- Lower pavilion facets -->
+  <polygon points="18,56 50,56 64,102" fill="#C2AEFF"/>
+  <polygon points="110,56 78,56 64,102" fill="#A485FF"/>
+  <polygon points="50,56 78,56 64,102" fill="#FFFFFF"/>
+  <!-- Crisp 4-point sparkles -->
+  <path d="M98 18l2.2 6.8L107 27l-6.8 2.2L98 36l-2.2-6.8L89 27l6.8-2.2z" fill="#FFFFFF"/>
+  <path d="M24 22l1.5 4.5L30 28l-4.5 1.5L24 34l-1.5-4.5L18 28l4.5-1.5z" fill="#EAE2FF"/>
+</svg>
