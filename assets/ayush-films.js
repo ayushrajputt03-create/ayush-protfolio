@@ -58,33 +58,100 @@
       tx(c, 'SCHOOLS PITCHED · LONI–GZB–SAHIBABAD', 68, by + 50, INK, 14, true);
     },
 
-    /* 1. School99 ERP — Live K–12 SaaS operations dashboard */
+    /* 1. School99 ERP — Live K–12 SaaS operations dashboard (proportional, crisp at card & modal sizes) */
     school99: function (c, w, h, t) {
+      var s = Math.min(w / 480, h / 320);
+      var ox = (w - 480 * s) / 2;
+      var oy = (h - 320 * s) / 2;
       c.fillStyle = K; c.fillRect(0, 0, w, h);
       gridDots(c, w, h, 26, 'rgba(185,165,255,0.08)');
-      hardCard(c, 22, 20, w - 44, h - 40, 18, '#101015', '#060608', 6, 7, '#343446', 2);
-      // Sidebar
-      rr(c, 36, 34, 88, h - 68, 12, '#1A1A23');
-      ['ADM', 'ATT', 'FEE', 'RPT'].forEach(function (lbl, i) {
-        var active = Math.floor(t * 0.85) % 4 === i;
-        rr(c, 46, 48 + i * 44, 68, 30, 9, active ? V : '#272734');
-        tx(c, lbl, 80, 68 + i * 44, active ? W : M, 10, true, 'center');
+      c.save();
+      c.translate(ox, oy);
+      c.scale(s, s);
+
+      var W0 = 480, H0 = 320;
+      hardCard(c, 22, 20, W0 - 44, H0 - 40, 18, '#101015', '#060608', 6, 7, '#343446', 2);
+
+      // Subtle animated sheen across the app frame
+      c.save();
+      c.beginPath(); c.roundRect(22, 20, W0 - 44, H0 - 40, 18); c.clip();
+      var sheenX = ((t * 58) % (W0 + 220)) - 140;
+      var sg = c.createLinearGradient(sheenX, 0, sheenX + 120, H0);
+      sg.addColorStop(0, 'rgba(124,77,255,0)');
+      sg.addColorStop(0.5, 'rgba(185,165,255,0.065)');
+      sg.addColorStop(1, 'rgba(124,77,255,0)');
+      c.fillStyle = sg;
+      c.fillRect(sheenX, 0, 140, H0);
+      c.restore();
+
+      // Sidebar with smoothly sliding active indicator
+      rr(c, 36, 34, 88, H0 - 68, 12, '#1A1A23');
+      var navItems = ['ADM', 'ATT', 'FEE', 'RPT'];
+      var rawIdx = (t * 0.65) % 4;
+      var activeIdx = Math.floor(rawIdx);
+      var frac = rawIdx - activeIdx;
+      var slide = frac > 0.78 ? ((frac - 0.78) / 0.22) : 0;
+      var ease = slide * slide * (3 - 2 * slide);
+      var nextIdx = (activeIdx + 1) % 4;
+      var pillY = activeIdx === 3 && ease > 0.5 ? 48 : 48 + (activeIdx + (activeIdx < 3 ? ease : 0)) * 44;
+      rr(c, 46, pillY, 68, 30, 9, V);
+      navItems.forEach(function (lbl, i) {
+        var on = (ease < 0.5 ? i === activeIdx : i === nextIdx);
+        if (!on) rr(c, 46, 48 + i * 44, 68, 30, 9, 'rgba(39,39,52,0.72)');
+        tx(c, lbl, 80, 68 + i * 44, on ? W : M, 10, true, 'center');
       });
-      // Top header
-      dot(c, 150, 52, 5, '#22C55E');
-      tx(c, 'SCHOOL99 · LIVE', 162, 56, VL, 11, true);
+      // Mini status bar at bottom of sidebar
+      var syncPct = 0.65 + 0.35 * Math.sin(t * 1.4);
+      rr(c, 48, 240, 64, 6, 3, '#272734');
+      rr(c, 48, 240, Math.round(64 * syncPct), 6, 3, VL);
+      tx(c, 'SYNC', 80, 260, '#6F6F82', 8.5, true, 'center');
+
+      // Top header with pulsing live dot
+      var pulseR = 5 + (Math.sin(t * 3.4) * 0.5 + 0.5) * 4.5;
+      dot(c, 150, 52, pulseR, 'rgba(34,197,94,0.28)');
+      dot(c, 150, 52, 4.5, '#22C55E');
+      var navStatus = ['ADMISSIONS SYNC', 'ATTENDANCE LIVE', 'FEE LEDGER OK', 'REPORTS READY'][activeIdx];
+      tx(c, 'SCHOOL99 · ' + navStatus, 162, 56, VL, 10.5, true);
       tx(c, 'St. Thomas School, Loni', 144, 82, W, 18, false);
-      // KPI pills
+
+      // KPI pills with smooth micro-motion
+      var att = (96.2 + Math.sin(t * 0.9) * 0.5).toFixed(1) + '%';
       rr(c, 144, 96, 134, 38, 10, '#1C1C26', '#2D2D3D', 1.5);
-      tx(c, '96.4%', 156, 120, W, 16, false);
+      tx(c, att, 156, 120, W, 16, false);
       tx(c, 'ATTEND', 222, 119, VL, 9, true);
+
       rr(c, 290, 96, 138, 38, 10, V);
-      tx(c, 'LIVE PAID', 359, 120, W, 11, true, 'center');
-      // Animated bar chart
-      [0.42, 0.68, 0.54, 0.82, 0.66, 0.94, 0.78].forEach(function (b, i) {
-        var bh = Math.max(20, (b + Math.sin(t * 2.1 + i * 0.8) * 0.06) * (h * 0.36));
-        rr(c, 148 + i * 40, h - 46 - bh, 28, bh, 8, i === 5 ? V : i === 6 ? VL : '#313142');
+      var feeTag = activeIdx === 2 ? 'FEES SYNCED' : 'LIVE PAID';
+      tx(c, feeTag, 359, 120, W, 11, true, 'center');
+
+      // Animated bar chart + floating peak line
+      var base = [0.42, 0.68, 0.54, 0.82, 0.66, 0.94, 0.78];
+      var hi = (activeIdx * 2 + 1) % 7;
+      var pts = [];
+      base.forEach(function (b, i) {
+        var bh = Math.max(20, (b + Math.sin(t * 2.2 + i * 0.75) * 0.075) * 116);
+        var bx = 148 + i * 40;
+        var by = H0 - 46 - bh;
+        rr(c, bx, by, 28, bh, 8, i === hi ? V : i === (hi + 1) % 7 ? VL : '#313142');
+        pts.push([bx + 14, by - 5]);
       });
+      // Smooth trend line gliding above the bars
+      c.strokeStyle = 'rgba(185,165,255,0.68)';
+      c.lineWidth = 2;
+      c.beginPath();
+      pts.forEach(function (p, i) { if (i === 0) c.moveTo(p[0], p[1]); else c.lineTo(p[0], p[1]); });
+      c.stroke();
+      pts.forEach(function (p, i) {
+        dot(c, p[0], p[1], i === hi ? 4.2 : 2.5, i === hi ? W : VL);
+      });
+
+      // Tiny animated cursor badge sweeping over active bar
+      var cp = pts[hi];
+      var floatY = Math.sin(t * 3.1) * 3;
+      rr(c, cp[0] - 22, cp[1] - 26 + floatY, 44, 18, 9, W);
+      tx(c, ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'][hi], cp[0], cp[1] - 13.5 + floatY, INK, 8.5, true, 'center');
+
+      c.restore();
     },
 
     /* 2. Hospital Management ERP — Config-driven module toggles on paper */
@@ -326,18 +393,30 @@
       if (key === 0) {
         // School99 Mobile Dashboard
         c.fillStyle = '#15151E'; c.fillRect(0, 0, w, h);
+        gridDots(c, w, h, 24, 'rgba(185,165,255,0.07)');
         hardCard(c, 18, 24, w - 36, h - 48, 22, '#0E0E14', VD, 4, 5, '#333345', 2);
-        dot(c, 42, 54, 6, '#22C55E');
-        tx(c, 'SCHOOL99', 56, 58, VL, 11, true);
+        var mp = 5 + (Math.sin(t * 3.2) * 0.5 + 0.5) * 4;
+        dot(c, 42, 54, mp, 'rgba(34,197,94,0.28)');
+        dot(c, 42, 54, 5, '#22C55E');
+        tx(c, 'SCHOOL99 · LIVE', 56, 58, VL, 10.5, true);
         tx(c, 'Daily Ops', 34, 96, W, 24, false);
         hardCard(c, 32, 118, w - 64, 96, 14, V, VD, 4, 5);
-        tx(c, '100%', 48, 166, W, 34, false);
-        tx(c, 'FEES TRACKED LIVE', 48, 194, '#EAE5FF', 10, true);
+        // Sweeping glass sheen on KPI card
+        c.save(); c.beginPath(); c.roundRect(32, 118, w - 64, 96, 14); c.clip();
+        var kx = ((t * 95) % (w + 120)) - 90;
+        c.fillStyle = 'rgba(255,255,255,0.12)';
+        c.beginPath(); c.moveTo(kx, 118); c.lineTo(kx + 42, 118); c.lineTo(kx + 12, 214); c.lineTo(kx - 30, 214); c.closePath(); c.fill();
+        c.restore();
+        tx(c, (96.4 + Math.sin(t * 1.1) * 0.6).toFixed(1) + '%', 48, 166, W, 32, false);
+        tx(c, 'ATTENDANCE & FEES SYNCED', 48, 194, '#EAE5FF', 9.2, true);
+        var activeRow = Math.floor(t * 0.9) % 4;
         ['Admissions', 'Attendance', 'Marksheets', 'Receipts'].forEach(function (r, i) {
-          var on = Math.floor(t * 1.1) % 4 === i;
-          rr(c, 32, 238 + i * 48, w - 64, 36, 10, on ? '#2B2B3C' : '#1B1B26', on ? VL : '#2D2D3E', 1.5);
-          tx(c, r, 48, 261 + i * 48, W, 12, false);
-          dot(c, w - 50, 256 + i * 48, 5, on ? V : '#444458');
+          var on = activeRow === i;
+          var shift = on ? Math.sin(t * 3.1) * 1.5 : 0;
+          rr(c, 32, 238 + i * 48 + shift, w - 64, 36, 10, on ? '#2B2B3C' : '#1B1B26', on ? VL : '#2D2D3E', 1.5);
+          tx(c, r, 48, 261 + i * 48 + shift, W, 12, false);
+          if (on) dot(c, w - 50, 256 + i * 48 + shift, 8, 'rgba(124,77,255,0.28)');
+          dot(c, w - 50, 256 + i * 48 + shift, 4.5, on ? V : '#444458');
         });
       } else if (key === 1) {
         // Meta Ads Funnel
@@ -403,7 +482,7 @@
   document.addEventListener('DOMContentLoaded', function () { renderAll(1400); });
   requestAnimationFrame(renderAll);
 
-  // HiDPI canvas when a project modal opens
+  // HiDPI canvas when a project modal opens (renders immediately on frame 1)
   document.addEventListener('click', function (e) {
     var btn = e.target.closest('.card-face');
     if (!btn) return;
@@ -411,11 +490,15 @@
     var srcCv = card && card.querySelector('canvas[data-art]');
     var panel = card && document.getElementById(card.id + '-panel');
     var pf = panel && panel.querySelector('.panel-film');
-    if (srcCv && pf && !pf.querySelector('canvas.c2d')) {
-      var c = document.createElement('canvas');
-      c.width = 780; c.height = 560; c.className = 'c2d';
+    if (!srcCv || !pf) return;
+    var c = pf.querySelector('canvas.c2d');
+    if (!c) {
+      c = document.createElement('canvas');
+      c.width = 960; c.height = 640; c.className = 'c2d';
       c.dataset.art = srcCv.dataset.art;
       pf.appendChild(c);
     }
+    var fn = DRAW[c.dataset.art];
+    if (fn) fn(c.getContext('2d'), c.width, c.height, performance.now() * 0.001);
   });
 })();

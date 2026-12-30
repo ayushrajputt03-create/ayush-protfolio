@@ -535,9 +535,53 @@ html:not(.js) video { background: var(--g-ink); } html:not(.js) video[data-poste
   border-radius: 20px;
   object-fit: cover;
 }
-.panel-film img { object-fit: cover; object-position: left top; }
-#school99-erp-panel .panel-film { background: #EEF2FF; }
-#school99-erp-panel .panel-film img { object-fit: contain; object-position: center center; }
+/* Clean contact confirmation back-face with direct Email + WhatsApp handoff buttons */
+.plate.turned .said {
+  padding: 34px 30px 92px;
+  font-size: clamp(32px, 3.8vw, 56px);
+  line-height: 1.02;
+}
+.said-sub {
+  margin-top: 26px !important;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #B9A5FF;
+}
+.said-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.said-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 24px;
+  text-decoration: none;
+  transition: transform .16s ease, background .16s ease;
+}
+.said-actions a:active { transform: translateY(2px); }
+.said-actions .said-v { background: var(--v); color: #fff; box-shadow: 0 5px 0 var(--vd); }
+.said-actions .said-v:hover { background: var(--vh); }
+.said-actions .said-w { background: #fff; color: var(--ink); box-shadow: 0 5px 0 var(--side); }
+.said-actions .said-w:hover { background: #F1F1F5; }
+.turned .answer { position: absolute; left: 30px; right: 30px; bottom: 22px; visibility: visible; color: var(--w); font-size: 16px; }
+.turned .answer button { color: #D7CCFF; font-size: 15px; }
+.turned .answer button:hover { color: #fff; }
+.cv-done { display: flex; flex-direction: column; gap: 12px; }
+.cv-mail-link { align-self: flex-start; font-size: 14px; }
+@media (max-width: 899px) {
+  .plate.turned .said { font-size: clamp(26px, 7.2vw, 42px); padding: 24px 20px 84px; }
+  .turned .answer { left: 20px; right: 20px; bottom: 18px; }
+  .said-actions a { flex: 1 1 100%; }
+}
 
 /* MOBILE & TABLET HERO — Clean vertical stack, ZERO overlap, ZERO horizontal overflow */
 @media (max-width: 899px) {
