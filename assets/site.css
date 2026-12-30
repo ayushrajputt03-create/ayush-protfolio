@@ -530,17 +530,38 @@ html:not(.js) video { background: var(--g-ink); } html:not(.js) video[data-poste
   object-position: center top;
 }
 .piece-wide .wall-card-art { aspect-ratio: 16 / 9; object-position: left top; }
-/* Ensure real DU circular crest sits crisply centered inside the white tile */
-.tile-du img {
-  width: 78px !important;
-  height: 78px !important;
+/* Single crisp centered DU crest tile (matches NXT & School99 ribbon stops, zero overlapping badge) */
+#du-stop .tiles {
+  width: 112px;
+  height: auto;
+  display: flex;
+  justify-content: center;
+}
+#du-stop .tile-du {
+  width: 112px;
+  height: 112px;
+  border-radius: 26px;
+}
+#du-stop .tile-du img {
+  width: 96px !important;
+  height: 96px !important;
   object-fit: contain;
   border-radius: 50%;
 }
 @media (max-width: 899px) {
-  .tile-du img {
-    width: 60px !important;
-    height: 60px !important;
+  #du-stop .tiles {
+    width: 76px;
+    height: auto;
+    margin: 0 0 0 36px;
+  }
+  #du-stop .tile-du {
+    width: 76px;
+    height: 76px;
+    border-radius: 19px;
+  }
+  #du-stop .tile-du img {
+    width: 64px !important;
+    height: 64px !important;
   }
 }
 /* Ensure real School99 & NXT Eleveta Media logos fill their rounded tiles edge-to-edge with zero white gap */
