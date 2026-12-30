@@ -628,7 +628,14 @@
     if (y >= geo.max - 4) i = places.length - 1;
     var on = y + 40 >= geo.lastTop ? 'black' : y + 40 >= geo.canTop ? 'white' : y + 40 >= geo.wallTop ? 'black' : y + 40 >= geo.whiteTop || geo.white > .72 ? 'white' : 'black'; if (bar.dataset.on !== on) bar.dataset.on = on;
     if (places[i].text === said) return; var up = i > (geo.place || 0); geo.place = i; said = places[i].text;
-    if (words.animate && !calm) { var old = words, box = words.parentNode, w0 = box.offsetWidth; words = words.cloneNode(); words.textContent = said; box.appendChild(words); old.style.position = 'absolute'; var w1 = words.offsetWidth; box.animate([{ width: w0 + 'px' }, { width: w1 + 'px' }], { duration: 320, easing: 'cubic-bezier(.2,0,0,1)' }); old.animate([{ transform: 'none' }, { transform: 'translateY(' + (up ? -110 : 110) + '%)' }], { duration: 260, easing: 'cubic-bezier(.3,0,.8,.2)', fill: 'forwards' }).onfinish = function () { old.remove(); }; words.animate([{ transform: 'translateY(' + (up ? 110 : -110) + '%)' }, { transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.16,1,.3,1)' }); } else words.textContent = said;
+    if (words.animate && !calm) {
+      var box = words.parentNode, w0 = box.offsetWidth;
+      Array.prototype.slice.call(box.querySelectorAll('.roll-in')).forEach(function (el) { el.remove(); });
+      words = document.createElement('span'); words.className = 'roll-in'; words.textContent = said; box.appendChild(words);
+      var w1 = words.offsetWidth;
+      box.animate([{ width: w0 + 'px' }, { width: w1 + 'px' }], { duration: 240, easing: 'cubic-bezier(.2,0,0,1)' });
+      words.animate([{ transform: 'translateY(' + (up ? 95 : -95) + '%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.16,1,.3,1)' });
+    } else words.textContent = said;
   }
 
   /* ---------- the loop ---------- */

@@ -172,7 +172,7 @@
       list.forEach(function (b) { if (!b.shown) return; rise(b, now); if (b.born !== null && !(b.y + b.half < y)) draw(b); });
     }
     /* t: seconds into the opening. They come up one after the other, from left to right, once the line has gone round him. */
-    function open(t, now) { list.forEach(function (b, n) { if (b.born === null && t > 1.15 + n * .19) { b.born = now - (t > 2.6 ? 3e3 : 0); b.vp = -1.1; b.vy = -40; } }); }
+    function open(t, now) { list.forEach(function (b, n) { if (b.born === null && t > .45 + n * .11) { b.born = now - (t > 2.0 ? 3e3 : 0); b.vp = -1.1; b.vy = -40; } }); }
     function tap(x, y) { list.forEach(function (b) { if (!b.shown || b.born === null) return; var dx = b.x + b.ox - x, dy = b.y + b.oy - y, d = Math.hypot(dx, dy), a = 2 * Math.atan2(dy, dx); if (d > b.R + 8) return; b.vp -= 2.9 * Math.cos(a); b.vq -= 2.9 * Math.sin(a); b.vz -= 1.3; if (d > 2) { b.vx += dx / d * 60; b.vy += dy / d * 60; } }); }
     if (!calm && list.length) {
       var at = function (e) { var r = hero.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
