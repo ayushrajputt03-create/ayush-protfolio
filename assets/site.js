@@ -169,13 +169,11 @@
     var H = box(hero, null), him = box($('.him'), hero), n = box($('.name'), hero), g, u, pad = parseFloat(getComputedStyle(root).getPropertyValue('--pad')), x = function (f) { return him.x + him.w * f; }, y = function (f) { return him.y + him.h * f; };
     geo.heroH = H.h; geo.exitX = 0;
     if (wide) {
-      g = n.x + n.w * .516; u = him.h / 675;                      // straight down through the symmetric gap between AYUSH and SINGH, behind portrait, round, and across lower edge
-      /* The way out is one quarter turn, as wide as the window allows, so it always covers the cut edge of his photo. It may end a little
-         below the hero, where the first line takes over. Its numbers and the first line's were solved together (uturn_solve.py). */
-      var low = y(.934), out = Math.min(him.w * .36, vw - 47 * u - 14 - x(.7)), left = H.h - low, roomy = left >= 172.7 * u + 24, drop = roomy ? 172.7 * u : Math.max(left, 172.7 * u);
+      g = n.x + n.w * .516; u = him.h / 675;                      // straight down through the symmetric gap between AYUSH and SINGH, behind portrait, round, and across his chest
+      var low = y(.86), out = Math.min(him.w * .36, vw - 47 * u - 14 - x(.7)), left = H.h - low, roomy = left >= 172.7 * u + 24, drop = roomy ? 172.7 * u : Math.max(left, 172.7 * u);
       ribbon.set([
-        { on: 'back', knots: [[g, -90, 90, 112 * u], [g + 3, y(.2), 92, 118 * u], [x(.26), y(.53), 178, 100 * u, .5, .5], [x(.015), y(.745), 96, 110 * u, .46, .4]] },
-        { on: 'front', knots: [[x(.015), y(.745), 96, 110 * u], [x(.27), y(.93), 7, 136 * u, .5, .34], [x(.7), low, 1, 138 * u, .36, .333], [x(.7) + out, low + drop, 90, 94 * u, .444]].concat(roomy ? [[x(.7) + out, H.h, 90, 94 * u]] : []) }
+        { on: 'back', knots: [[g, -90, 90, 108 * u], [g + 2, y(.18), 92, 114 * u], [x(.16), y(.52), 178, 96 * u, .5, .5], [x(.01), y(.71), 96, 104 * u, .46, .4]] },
+        { on: 'front', knots: [[x(.01), y(.71), 96, 104 * u], [x(.28), y(.865), 6, 128 * u, .5, .34], [x(.74), low, 1, 130 * u, .36, .333], [x(.74) + out, low + drop, 90, 92 * u, .444]].concat(roomy ? [[x(.74) + out, H.h, 90, 92 * u]] : []) }
       ]);
       geo.push = n.y + 130 + 60;
     } else {
@@ -186,9 +184,15 @@
       ]);
       geo.push = 110;
     }
-    var e = ribbon.segs[1]; geo.exitX = e.x[e.n]; geo.exitY = e.y[e.n]; geo.exitW = e.w[e.n];
-    // Keep clean un-notched rounded portrait corners while the violet ribbon weaves behind (top) and in front (bottom)
-    $('.him').style.clipPath = 'none';
+    var e = ribbon.segs[1], c = [[-80, -80], wide ? [e.x[e.n] - him.x + 30, -80] : [him.w + 80, -80]], i; geo.exitX = e.x[e.n]; geo.exitY = e.y[e.n]; geo.exitW = e.w[e.n];
+    // Tuck cutout bottom seamlessly inside the violet ribbon's front edge so no straight cut shows
+    if (wide) {
+      for (i = e.n; i >= 0; i -= 3) { g = e.w[i] / 2 - 9; c.push([e.x[i] - e.nx[i] * g - him.x, e.y[i] - e.ny[i] * g - him.y]); }
+      c.push([e.x[0] - him.x - 60, e.y[0] - him.y], [-80, -80]);
+      $('.him').style.clipPath = 'polygon(' + c.map(function (q) { return n1(q[0]) + 'px ' + n1(q[1]) + 'px'; }).join(',') + ')';
+    } else {
+      $('.him').style.clipPath = 'none';
+    }
   }
 
   /* The bubbles stand beside the line (bubbles.js). They need to know where the line runs and which words and buttons lie near. */
